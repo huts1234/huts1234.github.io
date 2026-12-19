@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f7fc">
+  <meta name="description" content="STK 个人导航站：精选电子书、开发工具、人工智能、学习、设计与数据资源。">
+  <title>STK 导航站</title>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body data-category="wallpapers">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="分类导航">
+      <a class="brand" href="../index.html" aria-label="STK 导航站首页">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span class="brand-text"><strong>STK 导航站</strong><small>我的网站收藏夹</small></span>
+      </a>
+      <nav class="nav-scroll" id="nav-tree"></nav>
+      <div class="sidebar-footer">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="site-total">正在整理网站…</span>
+      </div>
+    </aside>
+    <button class="scrim" id="scrim" aria-label="关闭导航菜单" hidden></button>
+    <div class="workspace">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menu-button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <form class="global-search" id="global-search" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="global-search-input" type="search" placeholder="搜索网站、分类或用途" aria-label="全站搜索" autocomplete="off">
+          <kbd>/</kbd>
+        </form>
+        <div class="topbar-actions">
+          <a class="icon-button" href="#/favorites" aria-label="我的收藏" title="我的收藏">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></svg>
+          </a>
+          <div class="theme-picker">
+            <button class="icon-button" id="theme-toggle" aria-label="选择显示主题" title="选择显示主题" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+            </button>
+            <div class="theme-menu" id="theme-menu" role="menu" aria-label="显示主题" hidden>
+              <button type="button" role="menuitemradio" data-theme-choice="light"><span class="theme-swatch swatch-light"></span>白天模式</button>
+              <button type="button" role="menuitemradio" data-theme-choice="dark"><span class="theme-swatch swatch-dark"></span>夜间模式</button>
+              <button type="button" role="menuitemradio" data-theme-choice="sunset"><span class="theme-swatch swatch-sunset"></span>暖阳主题</button>
+            </div>
+          </div>
+
+        </div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <footer class="page-footer">
+        <span>STK 导航站 · 让每一次寻找都更简单</span>
+        <span id="footer-count"></span>
+      </footer>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+</body>
+</html>
