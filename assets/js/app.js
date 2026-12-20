@@ -182,7 +182,9 @@
     const hash = [...site.name].reduce((sum, char) => sum + char.codePointAt(0), 0);
     const [bg, fg] = tones[hash % tones.length];
     const host = domain(site.url);
-    return `<span class="site-logo" style="--tone-bg:${bg};--tone-fg:${fg}" aria-hidden="true"><span>${escapeHTML(site.name.slice(0, 1).toUpperCase())}</span><img src="https://www.google.com/s2/favicons?domain_url=${encodeURIComponent(site.url)}&sz=64" alt="" loading="lazy" onerror="this.remove()"></span>`;
+    const iconFile = window.SITE_ICONS?.[host];
+    const iconSrc = iconFile ? `${inPagesDirectory ? '../' : ''}assets/icons/${iconFile}` : '';
+    return `<span class="site-logo" style="--tone-bg:${bg};--tone-fg:${fg}" aria-hidden="true"><span class="logo-fallback">${escapeHTML(site.name.slice(0, 1).toUpperCase())}</span>${iconSrc ? `<img src="${iconSrc}" alt="" loading="lazy" onload="this.parentElement.classList.add('has-icon')" onerror="this.parentElement.classList.remove('has-icon');this.remove()">` : ''}</span>`;
   }
   function favoriteButton(site) {
     const active = favorites.has(urlKey(site.url));

@@ -131,8 +131,9 @@ main:focus { outline: none; }
 .quick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .quick-card { display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--outline) 65%, transparent); border-radius: var(--radius-md); transition: background .18s; }
 .quick-card:hover { background: var(--surface-low); }
-.site-logo { width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; font-size: 16px; font-weight: 700; flex-shrink: 0; background: var(--tone-bg, var(--primary-container)); color: var(--tone-fg, var(--on-primary-container)); overflow: hidden; }
-.site-logo img { width: 22px; height: 22px; object-fit: contain; }
+.site-logo { position: relative; width: 38px; height: 38px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; font-size: 16px; font-weight: 700; flex-shrink: 0; background: var(--tone-bg, var(--primary-container)); color: var(--tone-fg, var(--on-primary-container)); overflow: hidden; }
+.site-logo img { position: absolute; inset: 0; margin: auto; width: 25px; height: 25px; object-fit: contain; }
+.site-logo.has-icon .logo-fallback { visibility: hidden; }
 .quick-text { min-width: 0; }
 .quick-text strong { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .quick-text small { display: block; font-size: 11px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

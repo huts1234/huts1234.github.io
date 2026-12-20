@@ -1,3 +1,5 @@
 assets/images/welcome/source-original.jpg
+dist/
+.*.qoder.site
 Thumbs.db
 .DS_Store
